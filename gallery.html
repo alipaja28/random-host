@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galeri Bergerak</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 40px;
+      background: #000;
+      font-family: 'Poppins', sans-serif;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      width: 100%;
+      max-width: 1100px;
+    }
+
+    .card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 16px;
+      box-shadow: 0 0 15px rgba(255,255,255,0.2);
+      transition: transform 0.3s ease;
+      cursor: pointer;
+    }
+
+    .card:hover {
+      transform: scale(1.03);
+    }
+
+    .card img {
+      width: 100%;
+      display: block;
+      border-radius: 16px;
+      opacity: 0.9;
+      transition: opacity 0.3s ease;
+    }
+
+    .card:hover img {
+      opacity: 1;
+    }
+
+    .text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      color: #fff;
+      font-size: 1.5em;
+      text-shadow: 0 0 10px #00fff2, 0 0 20px #00fff2;
+      animation: float 3s ease-in-out infinite, glow 2s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+
+    @keyframes float {
+      0% { transform: translate(-50%, -50%) translateY(0); }
+      50% { transform: translate(-50%, -50%) translateY(-12px); }
+      100% { transform: translate(-50%, -50%) translateY(0); }
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #00fff2, 0 0 20px #00fff2; }
+      to { text-shadow: 0 0 25px #00fff2, 0 0 50px #00fff2; }
+    }
+
+    /* 🔹 POPUP STYLING */
+    .popup {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.9);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      visibility: hidden;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      z-index: 1000;
+    }
+
+    .popup.active {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    .popup img {
+      max-width: 90%;
+      max-height: 80vh;
+      border-radius: 10px;
+      box-shadow: 0 0 30px rgba(255,255,255,0.2);
+      animation: zoomIn 0.4s ease;
+    }
+
+    @keyframes zoomIn {
+      from { transform: scale(0.7); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .popup span {
+      position: absolute;
+      top: 30px;
+      right: 40px;
+      font-size: 40px;
+      color: white;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .popup span:hover {
+      transform: scale(1.2);
+      color: #00fff2;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="gallery">
+    <div class="card" onclick="openPopup('images/gilang.jpg')">
+      <img src="images/gilang.jpg" alt="gambar 1">
+      <div class="text">Selamat Datang 🌸</div>
+    </div>
+
+    <div class="card" onclick="openPopup('images/dena.jpg')">
+      <img src="images/dena.jpg" alt="gambar 2">
+      <div class="text">Untukmu yang Spesial 💖</div>
+    </div>
+
+    <div class="card" onclick="openPopup('images/gilang2.jpg')">
+      <img src="images/gilang2.jpg" alt="gambar 3">
+      <div class="text">Tetap Tersenyum 😊</div>
+    </div>
+
+    <div class="card" onclick="openPopup('images/dena2.jpg')">
+      <img src="images/dena2.jpg" alt="gambar 4">
+      <div class="text">Hari Ini Milikmu 🌼</div>
+    </div>
+  </div>
+
+  <!-- 🔹 POPUP -->
+  <div class="popup" id="popup">
+    <span onclick="closePopup()">&times;</span>
+    <img id="popupImg" src="" alt="popup image">
+  </div>
+
+  <script>
+    function openPopup(src) {
+      document.getElementById('popupImg').src = src;
+      document.getElementById('popup').classList.add('active');
+    }
+
+    function closePopup() {
+      document.getElementById('popup').classList.remove('active');
+    }
+
+    // Tutup popup dengan klik di area luar gambar
+    document.getElementById('popup').addEventListener('click', function(e) {
+      if (e.target === this) closePopup();
+    });
+  </script>
+
+</body>
+</html>
